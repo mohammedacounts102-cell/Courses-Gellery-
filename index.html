@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الكورسات - دورات تدريبية للمهندسين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* أساسيات الصفحة */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --success: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        /* الهيدر */
+        header {
+            background-color: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            color: var(--accent);
+            margin-left: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 25px;
+        }
+        
+        .nav-links a {
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        /* القسم الرئيسي */
+        .hero {
+            background: linear-gradient(135deg, #f5f7fb 0%, #e4edf5 100%);
+            padding-top: 150px;
+            padding-bottom: 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            margin-left: 40px;
+        }
+        
+        .stat-item:first-child {
+            margin-left: 0;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        
+        /* معاينة الدورات */
+        .courses-preview {
+            background-color: white;
+        }
+        
+        .course-category-section {
+            margin-bottom: 60px;
+            background-color: #f8fafc;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .course-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .course-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-category {
+            display: inline-block;
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+        
+        .course-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            height: 60px;
+        }
+        
+        .course-desc {
+            color: var(--gray);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .course-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .course-price::after {
+            content: " ج.س";
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        
+        .course-rating {
+            color: #ffc107;
+        }
+        
+        .preview-btn {
+            width: 100%;
+            text-align: center;
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--accent);
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        
+        .preview-btn:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        /* قسم الميزات */
+        .features {
+            background-color: #f8fafc;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 40px 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+        
+        .feature-icon i {
+            font-size: 2.2rem;
+            color: var(--secondary);
+        }
+        
+        .feature-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* قسم الدعوة للشراء */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: #1a252f;
+            color: #b0b7c3;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-right: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.95rem;
+        }
+        
+        /* نافذة المعاينة */
+        .preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: background-color 0.3s;
+        }
+        
+        .modal-close:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        
+        .modal-body {
+            padding: 40px;
+        }
+        
+        .modal-course-title {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .modal-course-video {
+            width: 100%;
+            height: 400px;
+            background-color: #333;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .modal-course-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        /* التجاوب مع مختلف الشاشات */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-stats {
+                flex-wrap: wrap;
+            }
+            
+            .stat-item {
+                margin-bottom: 20px;
+                width: 45%;
+            }
+            
+            .modal-body {
+                padding: 25px;
+            }
+            
+            .modal-course-video {
+                height: 250px;
+            }
+            
+            .course-category-section {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .stat-item {
+                width: 100%;
+                margin-left: 0;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                معرض الكورسات
+            </a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#courses">الكورسات</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#about">عن المبادرة</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+            
+            <div class="header-actions">
+                <a href="#courses" class="btn btn-accent">سجل الآن</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>مبادرة تدريب المهندسين</h1>
+            <p>ENGINEERS TRAINING INITIATIVE</p>
+            <h2>الجدول العام للكورسات 2025</h2>
+            <p>نقدم دورات تدريبية متخصصة للمهندسين في مختلف المجالات الهندسية واللغة الإنجليزية والمهارات الحاسوبية</p>
+            <a href="#courses" class="btn btn-accent">استعرض الكورسات</a>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">+50</span>
+                    <span class="stat-label">كورس متخصص</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">+2000</span>
+                    <span class="stat-label">مهندس متدرب</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">تدريب عملي</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معاينة الدورات -->
+    <section class="section courses-preview" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>الكورسات المتاحة</h2>
+                <p>استعرض جميع الكورسات المتاحة مع إمكانية معاينة محتوى كل كورس قبل التسجيل</p>
+            </div>
+            
+            <!-- كورسات الطاقة الشمسية -->
+            <div class="course-category-section">
+                <h3 class="category-title">كورسات الطاقة الشمسية</h3>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">طاقة شمسية</span>
+                            <h3 class="course-title">تصميم أنظمة الطاقة الشمسية والمضخات</h3>
+                            <p class="course-desc">تعلم تصميم أنظمة الطاقة الشمسية المتكاملة والمضخات الشمسية للمشاريع السكنية والزراعية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="1">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">طاقة شمسية</span>
+                            <h3 class="course-title">الحسابات البدوية المعتمدة</h3>
+                            <p class="course-desc">إتقان الحسابات البدوية المعتمدة في تصميم أنظمة الطاقة الشمسية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">6,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="2">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">طاقة شمسية</span>
+                            <h3 class="course-title">برمجة الانفرترات السكنية</h3>
+                            <p class="course-desc">تعلم برمجة وتشغيل الانفرترات المستخدمة في الأنظمة السكنية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="3">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">طاقة شمسية</span>
+                            <h3 class="course-title">برمجة الانفرترات الزراعية</h3>
+                            <p class="course-desc">برمجة وتشغيل الانفرترات الخاصة بالأنظمة الزراعية والري الشمسي.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="4">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">طاقة شمسية</span>
+                            <h3 class="course-title">بطاريات البليووس وتوصيل الانفرترات توازي</h3>
+                            <p class="course-desc">تعلم تركيب وتوصيل بطاريات البليووس وتوصيل الانفرترات على التوازي.</p>
+                            <div class="course-meta">
+                                <div class="course-price">10,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="5">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كورسات اللغة الإنجليزية -->
+            <div class="course-category-section">
+                <h3 class="category-title">سلاسل اللغة الإنجليزية</h3>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">لغة إنجليزية</span>
+                            <h3 class="course-title">SPEAKOUT SERIES</h3>
+                            <p class="course-desc">سلسلة متكاملة لتطوير مهارات التحدث والاستماع باللغة الإنجليزية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="6">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">لغة إنجليزية</span>
+                            <h3 class="course-title">POWER ENGLISH SERIES</h3>
+                            <p class="course-desc">سلسلة قوية لتعلم الإنجليزية بسرعة وفعالية للمهندسين.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="7">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">لغة إنجليزية</span>
+                            <h3 class="course-title">LET'S GO SERIES</h3>
+                            <p class="course-desc">سلسلة للمبتدئين لتعلم الإنجليزية من الصفر حتى التحدث بطلاقة.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="8">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كورسات المحاسبة الإلكترونية -->
+            <div class="course-category-section">
+                <h3 class="category-title">كورسات المحاسبة الإلكترونية</h3>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">محاسبة</span>
+                            <h3 class="course-title">كورسات المحاسبة الإلكترونية</h3>
+                            <p class="course-desc">تعلم أساسيات المحاسبة الإلكترونية واستخدام برامج المحاسبة المتخصصة.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="9">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">برامج</span>
+                            <h3 class="course-title">برامج كوبك بوكس</h3>
+                            <p class="course-desc">تعلم استخدام برنامج كوبك بوكس للمحاسبة والإدارة المالية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="10">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">برامج</span>
+                            <h3 class="course-title">برامج تالي</h3>
+                            <p class="course-desc">إتقان استخدام برنامج تالي للمحاسبة وإدارة الأعمال.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="11">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">برامج</span>
+                            <h3 class="course-title">برامج اسماك</h3>
+                            <p class="course-desc">تعلم استخدام برنامج اسماك للمحاسبة والإدارة المالية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="12">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كورسات هندسية عامة -->
+            <div class="course-category-section">
+                <h3 class="category-title">كورسات هندسية عامة</h3>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">هندسة عامة</span>
+                            <h3 class="course-title">كورسات هندسية عامة</h3>
+                            <p class="course-desc">مجموعة من الكورسات الهندسية العامة التي تغطي مواضيع متنوعة.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="13">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">أوتوكاد</span>
+                            <h3 class="course-title">الإوتوكاد العام</h3>
+                            <p class="course-desc">تعلم استخدام برنامج الأوتوكاد للرسم والتصميم الهندسي.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="14">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">سلامة</span>
+                            <h3 class="course-title">صحة وسلامة مهنية</h3>
+                            <p class="course-desc">مبادئ الصحة والسلامة المهنية في البيئات الهندسية والصناعية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="15">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">كاميرات</span>
+                            <h3 class="course-title">كاميرات المراقبة</h3>
+                            <p class="course-desc">تعلم تصميم وتركيب أنظمة كاميرات المراقبة والأمن.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="16">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كورسات هندسة القدرة الكهربائية -->
+            <div class="course-category-section">
+                <h3 class="category-title">كورسات هندسة القدرة الكهربائية</h3>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">قدرة كهربائية</span>
+                            <h3 class="course-title">التوصيلات الكهربائية وتقدير الأحمال</h3>
+                            <p class="course-desc">تصميم التوصيلات الكهربائية وتقدير الأحمال للمباني والمنشآت.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="17">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">قدرة كهربائية</span>
+                            <h3 class="course-title">تحليل نظم القدرة بالإثبات</h3>
+                            <p class="course-desc">تحليل نظم القدرة الكهربائية باستخدام طريقة الإثبات.</p>
+                            <div class="course-meta">
+                                <div class="course-price">6,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="18">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">قدرة كهربائية</span>
+                            <h3 class="course-title">تحليل نظم القدرة بالبيبلان</h3>
+                            <p class="course-desc">تحليل نظم القدرة الكهربائية باستخدام برنامج البيبلان.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="19">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">قدرة كهربائية</span>
+                            <h3 class="course-title">الرسم التنفيذي الكهربائي بالإوتوكاد</h3>
+                            <p class="course-desc">تعلم الرسم التنفيذي للدوائر الكهربائية باستخدام برنامج الأوتوكاد.</p>
+                            <div class="course-meta">
+                                <div class="course-price">10,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="20">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كورسات هندسة التحكم الكهربائي -->
+            <div class="course-category-section">
+                <h3 class="category-title">كورسات هندسة التحكم الكهربائي</h3>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">تحكم كهربائي</span>
+                            <h3 class="course-title">CLASSIC CONTROL</h3>
+                            <p class="course-desc">تعلم أساسيات التحكم الكلاسيكي في الدوائر الكهربائية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="21">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">تحكم كهربائي</span>
+                            <h3 class="course-title">تحكم مبرمج</h3>
+                            <p class="course-desc">تعلم برمجة أنظمة التحكم المبرمج PLC.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="22">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">تحكم كهربائي</span>
+                            <h3 class="course-title">شاشات تحكم</h3>
+                            <p class="course-desc">تصميم وبرمجة شاشات التحكم HMI للأنظمة الصناعية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="23">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">تحكم كهربائي</span>
+                            <h3 class="course-title">تحكم اشرفي</h3>
+                            <p class="course-desc">تعلم أنظمة التحكم الإشرافي SCADA للأنظمة الصناعية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="24">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">تحكم كهربائي</span>
+                            <h3 class="course-title">مفاتيح العدد</h3>
+                            <p class="course-desc">تعلم تصميم وتركيب دوائر مفاتيح العدد الكهربائية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">5,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="25">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- كورسات الحاسوب -->
+            <div class="course-category-section">
+                <h3 class="category-title">كورسات الحاسوب</h3>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">حاسوب</span>
+                            <h3 class="course-title">أساسيات التعامل مع الويندوز</h3>
+                            <p class="course-desc">تعلم أساسيات استخدام نظام التشغيل ويندوز والإدارة الأساسية.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="26">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">حاسوب</span>
+                            <h3 class="course-title">معالج النصوص MS WORD</h3>
+                            <p class="course-desc">إتقان استخدام برنامج معالج النصوص مايكروسوفت وورد.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="27">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">حاسوب</span>
+                            <h3 class="course-title">العرض التقديمي MS POWERPOINT</h3>
+                            <p class="course-desc">تعلم إنشاء العروض التقديمية الاحترافية باستخدام باوربوينت.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="28">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">حاسوب</span>
+                            <h3 class="course-title">الأكسل الأساسي BASIC EXCEL</h3>
+                            <p class="course-desc">تعلم أساسيات استخدام برنامج الإكسل للجداول والحسابات.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="29">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-content">
+                            <span class="course-category">حاسوب</span>
+                            <h3 class="course-title">الأكسل المتقدم ADVANCED EXCEL</h3>
+                            <p class="course-desc">إتقان استخدام الإكسل المتقدم للتحليل الإحصائي والمالي.</p>
+                            <div class="course-meta">
+                                <div class="course-price">4,000</div>
+                            </div>
+                            <button class="preview-btn" data-course="30">
+                                <i class="fas fa-play-circle"></i> معاينة الكورس
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>مميزات معرض الكورسات</h2>
+                <p>نوفر أفضل تجربة تعليمية مع مميزات حصرية تساعدك على تحقيق أهدافك المهنية</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="feature-title">مدربون خبراء</h3>
+                    <p>تعلم من مهندسين محترفين مع سنوات من الخبرة العملية في المجالات الهندسية</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="feature-title">شهادات معتمدة</h3>
+                    <p>احصل على شهادات معتمدة من المبادرة يمكن إضافتها لسيرتك الذاتية</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="feature-title">تدريب عملي</h3>
+                    <p>جميع الكورسات تحتوي على تطبيقات عملية ومشاريع واقعية</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="feature-title">دعم فني</h3>
+                    <p>دعم فني متواصل خلال فترة الدراسة وبعد الانتهاء من الكورس</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الدعوة للشراء -->
+    <section class="section cta">
+        <div class="container">
+            <h2>ابدأ رحلة التدريب اليوم</h2>
+            <p>انضم إلى أكثر من 2000 مهندس استفادوا من كورساتنا وحققوا أهدافهم المهنية. لا تؤجل تطوير مهاراتك.</p>
+            <a href="#courses" class="btn btn-accent">سجل الآن واحصل على خصم 15%</a>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>معرض الكورسات</h3>
+                    <p>مبادرة تدريب المهندسين - ENGINEERS TRAINING INITIATIVE</p>
+                    <p>نقدم دورات تدريبية متخصصة للمهندسين في مختلف المجالات الهندسية واللغة الإنجليزية والمهارات الحاسوبية</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#courses">الكورسات</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#about">عن المبادرة</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>فئات الكورسات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#courses">طاقة شمسية</a></li>
+                        <li><a href="#courses">لغة إنجليزية</a></li>
+                        <li><a href="#courses">محاسبة إلكترونية</a></li>
+                        <li><a href="#courses">هندسة قدرة كهربائية</a></li>
+                        <li><a href="#courses">هندسة تحكم كهربائي</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> السودان</li>
+                        <li><i class="fas fa-phone"></i> +249 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@coursesgallery.com</li>
+                        <li><i class="fas fa-clock"></i> الأحد - الخميس: 8 صباحاً - 4 مساءً</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 معرض الكورسات - مبادرة تدريب المهندسين. جميع الحقوق محفوظة.</p>
+                <p style="margin-top: 10px;">جميع الأسعار بالجنيه السوداني</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة المعاينة -->
+    <div class="preview-modal" id="previewModal">
+        <div class="modal-content">
+            <div class="modal-close">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-course-title" id="modalCourseTitle">تصميم أنظمة الطاقة الشمسية والمضخات</h2>
+                
+                <div class="modal-course-video">
+                    <div style="text-align: center;">
+                        <i class="fas fa-play-circle" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+                        <p>معاينة مجانية للكورس</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">(فيديو توضيحي لمحتوى الكورس)</p>
+                    </div>
+                </div>
+                
+                <div class="modal-course-description" id="modalCourseDescription">
+                    <p>في هذا الكورس ستتعلم كيفية تصميم أنظمة الطاقة الشمسية المتكاملة والمضخات الشمسية للمشاريع السكنية والزراعية. يبدأ الكورس من الأساسيات ويتقدم حتى الوصول لمستوى متقدم يمكنك من تصميم أنظمة كاملة.</p>
+                    
+                    <h3 style="margin-top: 20px; color: #3498db;">ماذا ستتعلم في هذا الكورس؟</h3>
+                    <ul style="margin-top: 10px; padding-right: 20px;">
+                        <li>أساسيات الطاقة الشمسية وتطبيقاتها</li>
+                        <li>تصميم الأنظمة الشمسية للمنازل والمشاريع السكنية</li>
+                        <li>تصميم أنظمة المضخات الشمسية للري الزراعي</li>
+                        <li>حساب الأحمال وتقدير الاحتياجات</li>
+                        <li>اختيار المعدات المناسبة وقراءة الكتالوجات</li>
+                    </ul>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px;">
+                    <div>
+                        <span style="font-size: 2rem; font-weight: 700; color: #e74c3c;" id="modalCoursePrice">5,000</span>
+                        <span style="font-size: 1.2rem; color: #7f8c8d; margin-right: 10px;">ج.س</span>
+                    </div>
+                    <a href="#" class="btn btn-accent" id="modalBuyBtn">سجل في الكورس الآن</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الكورسات للمعاينة
+        const coursesData = {
+            1: {
+                title: "تصميم أنظمة الطاقة الشمسية والمضخات",
+                description: "<p>في هذا الكورس ستتعلم كيفية تصميم أنظمة الطاقة الشمسية المتكاملة والمضخات الشمسية للمشاريع السكنية والزراعية. يبدأ الكورس من الأساسيات ويتقدم حتى الوصول لمستوى متقدم يمكنك من تصميم أنظمة كاملة.</p><h3 style='margin-top: 20px; color: #3498db;'>ماذا ستتعلم في هذا الكورس؟</h3><ul style='margin-top: 10px; padding-right: 20px;'><li>أساسيات الطاقة الشمسية وتطبيقاتها</li><li>تصميم الأنظمة الشمسية للمنازل والمشاريع السكنية</li><li>تصميم أنظمة المضخات الشمسية للري الزراعي</li><li>حساب الأحمال وتقدير الاحتياجات</li><li>اختيار المعدات المناسبة وقراءة الكتالوجات</li></ul>",
+                price: "5,000",
+                buyLink: "#"
+            },
+            2: {
+                title: "الحسابات البدوية المعتمدة",
+                description: "<p>كورس متخصص في إتقان الحسابات البدوية المعتمدة في تصميم أنظمة الطاقة الشمسية. يتضمن تطبيقات عملية ونماذج حسابية معتمدة.</p><h3 style='margin-top: 20px; color: #3498db;'>ماذا ستتعلم في هذا الكورس؟</h3><ul style='margin-top: 10px; padding-right: 20px;'><li>مبادئ الحسابات البدوية للطاقة الشمسية</li><li>طرق حساب الإشعاع الشمسي</li><li>حساب زوايا الميل والاتجاه الأمثل</li><li>تقدير الإنتاجية السنوية للأنظمة</li><li>نماذج حسابية معتمدة دولياً</li></ul>",
+                price: "6,000",
+                buyLink: "#"
+            },
+            3: {
+                title: "برمجة الانفرترات السكنية",
+                description: "<p>تعلم برمجة وتشغيل الانفرترات المستخدمة في الأنظمة السكنية الشمسية. يشمل جميع أنواع الانفرترات الشائعة في السوق.</p><h3 style='margin-top: 20px; color: #3498db;'>ماذا ستتعلم في هذا الكورس؟</h3><ul style='margin-top: 10px; padding-right: 20px;'><li>مقدمة عن أنواع الانفرترات السكنية</li><li>إعدادات البرمجة الأساسية</li><li>ربط الانفرترات مع البطاريات</li><li>مراقبة أداء النظام</li><li>استكشاف الأخطاء وإصلاحها</li></ul>",
+                price: "5,000",
+                buyLink: "#"
+            },
+            // يمكن إضافة بيانات الكورسات الأخرى هنا
+            30: {
+                title: "الأكسل المتقدم ADVANCED EXCEL",
+                description: "<p>كورس متقدم لتعلم استخدام برنامج الإكسل للتحليل الإحصائي والمالي. يشمل دوال متقدمة وطرق تحليل بيانات معقدة.</p><h3 style='margin-top: 20px; color: #3498db;'>ماذا ستتعلم في هذا الكورس؟</h3><ul style='margin-top: 10px; padding-right: 20px;'><li>الدوال المتقدمة في الإكسل</li><li>تحليل البيانات باستخدام Pivot Tables</li><li>إنشاء الرسوم البيانية المتقدمة</li><li>استخدام الماكرو للتشغيل الآلي</li><li>تحليل البيانات المالية والإحصائية</li></ul>",
+                price: "4,000",
+                buyLink: "#"
+            }
+        };
+        
+        // فتح نافذة المعاينة
+        document.querySelectorAll('.preview-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const courseId = this.getAttribute('data-course');
+                const course = coursesData[courseId] || coursesData[1]; // استخدام كورس افتراضي إذا لم توجد بيانات
+                
+                document.getElementById('modalCourseTitle').textContent = course.title;
+                document.getElementById('modalCourseDescription').innerHTML = course.description;
+                document.getElementById('modalCoursePrice').textContent = course.price;
+                document.getElementById('modalBuyBtn').href = course.buyLink;
+                
+                document.getElementById('previewModal').style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // إغلاق نافذة المعاينة
+        document.querySelector('.modal-close').addEventListener('click', function() {
+            document.getElementById('previewModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // إغلاق النافذة عند النقر خارجها
+        document.getElementById('previewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // التنقل السلس بين الأقسام
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // زر القائمة للموبايل
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '20px';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
